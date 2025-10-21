@@ -3,9 +3,16 @@ package com.github.theredbrain.instanceddungeons;
 import com.github.theredbrain.instanceddungeons.registry.EntityRegistry;
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Optional;
 
 public class InstancedDungeons implements ModInitializer {
 	public static final String MOD_ID = "instanceddungeons";
@@ -16,6 +23,12 @@ public class InstancedDungeons implements ModInitializer {
 		LOGGER.info("Hello Fabric world!");
 
 		EntityRegistry.init();
+
+		Optional<ModContainer> modContainer = FabricLoader.getInstance().getModContainer(MOD_ID);
+		if (modContainer.isPresent()) {
+			ResourceManagerHelper.registerBuiltinResourcePack(identifier("barrows_brothers_data_pack"), modContainer.get(), Text.translatable("resourcepack.minecrawl.minecrawl_data_pack.name"), ResourcePackActivationType.NORMAL);
+//			ResourceManagerHelper.registerBuiltinResourcePack(identifier("minecrawl_resource_pack"), modContainer.get(), Text.translatable("resourcepack.minecrawl.minecrawl_resource_pack.name"), ResourcePackActivationType.DEFAULT_ENABLED);
+		}
 	}
 
 	public static Identifier identifier(String path) {
