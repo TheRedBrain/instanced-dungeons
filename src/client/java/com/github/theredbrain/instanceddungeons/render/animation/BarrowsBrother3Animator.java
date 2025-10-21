@@ -20,6 +20,10 @@ public class BarrowsBrother3Animator extends AzEntityAnimator<BarrowsBrother3Ent
 				AzAnimationController.builder(this, "base_controller")
 						.build()
 		);
+		animationControllerContainer.add(
+				AzAnimationController.builder(this, "attack_controller")
+						.build()
+		);
 	}
 
 	@Override

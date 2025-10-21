@@ -1,54 +1,63 @@
 package com.github.theredbrain.instanceddungeons.entity.mob.animation;
 
-import com.github.theredbrain.instanceddungeons.entity.mob.BarrowsBrother1Entity;
 import com.github.theredbrain.instanceddungeons.entity.mob.BarrowsBrother5Entity;
 import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
 
 public class BarrowsBrother5Dispatcher {
-private static final AzCommand IDLE_COMMAND = AzCommand.create(
-		"base_controller",
-		"idle",
-		AzPlayBehaviors.LOOP
-);
+	private static final AzCommand IDLE_COMMAND = AzCommand.create(
+			"base_controller",
+			"idle",
+			AzPlayBehaviors.LOOP
+	);
 
-private static final AzCommand WALK_COMMAND = AzCommand.create(
-		"base_controller",
-		"walking",
-		AzPlayBehaviors.LOOP
-);
+	private static final AzCommand WALK_COMMAND = AzCommand.create(
+			"base_controller",
+			"walking",
+			AzPlayBehaviors.LOOP
+	);
 
-private static final AzCommand RUN_COMMAND = AzCommand.create(
-		"base_controller",
-		"running",
-		AzPlayBehaviors.LOOP
-);
+	private static final AzCommand RUN_COMMAND = AzCommand.create(
+			"base_controller",
+			"running",
+			AzPlayBehaviors.LOOP
+	);
 
-private static final AzCommand DEATH_COMMAND = AzCommand.create(
-		"base_controller",
-		"death",
-		AzPlayBehaviors.HOLD_ON_LAST_FRAME
-);
+	private static final AzCommand DEATH_COMMAND = AzCommand.create(
+			"base_controller",
+			"death",
+			AzPlayBehaviors.HOLD_ON_LAST_FRAME
+	);
 
-private final BarrowsBrother5Entity barrows_brother_5_entity;
+	public static final AzCommand GENERIC_ATTACK_COMMAND = AzCommand.create(
+			"attack_controller",
+			"attack",
+			AzPlayBehaviors.PLAY_ONCE
+	);
 
-public BarrowsBrother5Dispatcher(BarrowsBrother5Entity animatable) {
-	this.barrows_brother_5_entity = animatable;
-}
+	private final BarrowsBrother5Entity barrows_brother_5_entity;
 
-public void idle() {
-	IDLE_COMMAND.sendForEntity(barrows_brother_5_entity);
-}
+	public BarrowsBrother5Dispatcher(BarrowsBrother5Entity animatable) {
+		this.barrows_brother_5_entity = animatable;
+	}
 
-public void walk() {
-	WALK_COMMAND.sendForEntity(barrows_brother_5_entity);
-}
+	public void idle() {
+		IDLE_COMMAND.sendForEntity(barrows_brother_5_entity);
+	}
 
-public void run() {
-	RUN_COMMAND.sendForEntity(barrows_brother_5_entity);
-}
+	public void walk() {
+		WALK_COMMAND.sendForEntity(barrows_brother_5_entity);
+	}
 
-public void death() {
-	DEATH_COMMAND.sendForEntity(barrows_brother_5_entity);
-}
+	public void run() {
+		RUN_COMMAND.sendForEntity(barrows_brother_5_entity);
+	}
+
+	public void death() {
+		DEATH_COMMAND.sendForEntity(barrows_brother_5_entity);
+	}
+
+	public void genericAttack() {
+		GENERIC_ATTACK_COMMAND.sendForEntity(barrows_brother_5_entity);
+	}
 }
