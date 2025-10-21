@@ -31,6 +31,8 @@
 	"depends": {
 		"minecraft": ">=${minecraft_version_compat} <=${minecraft_version}",
 		"fabricloader": ">=${loader_version_compat}",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"fzzy_config": ">=${fzzy_config_version}",
+		"scriptblocks": ">=${script_blocks_version}"
 	}
 }
