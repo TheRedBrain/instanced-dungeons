@@ -1,0 +1,10 @@
+{
+  "locations.instanceddungeons.barrows_brothers": "Barrows Brothers",
+
+  "entity.instanceddungeons.barrows_brother_1": "Ahrim the Blighted",
+  "entity.instanceddungeons.barrows_brother_2": "Dharok the Wretched",
+  "entity.instanceddungeons.barrows_brother_3": "Guthan the Infested",
+  "entity.instanceddungeons.barrows_brother_4": "Karil the Tainted",
+  "entity.instanceddungeons.barrows_brother_5": "Torag the Corrupted",
+  "entity.instanceddungeons.barrows_brother_6": "Verac the Defiled"
+}
