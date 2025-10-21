@@ -1,0 +1,30 @@
+{
+  "controlBlockPos": [
+    -512,
+    -63,
+    -512
+  ],
+  "structureIdentifier": "instanceddungeons:barrows_brothers",
+  "displayName": "locations.instanceddungeons.barrows_brothers",
+  "showLocationOwner": true,
+  "isPublic": false,
+  "availability": {
+    "unlockAdvancement": "",
+    "lockAdvancement": "",
+    "unlockDataCheck": {
+      "dataIdentifier": "",
+      "dataValue": "",
+      "comparisonMode": 0
+    },
+    "lockDataCheck": {
+      "dataIdentifier": "",
+      "dataValue": "",
+      "comparisonMode": 0
+    },
+    "showLockedLocation": true,
+    "itemCosts": [],
+    "showUnaffordableLocation": false
+  },
+  "side_entrances": {
+  }
+}
