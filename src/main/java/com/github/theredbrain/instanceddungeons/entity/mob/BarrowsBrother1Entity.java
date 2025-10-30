@@ -1,19 +1,19 @@
 package com.github.theredbrain.instanceddungeons.entity.mob;
 
-import com.github.theredbrain.instanceddungeons.entity.mob.animation.BarrowsBrother1Dispatcher;
+import com.github.theredbrain.instanceddungeons.entity.mob.animation.BarrowsBrotherDispatcher;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.ai.brain.Brain;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
-import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.world.World;
 import net.tslat.smartbrainlib.api.SmartBrainOwner;
 import net.tslat.smartbrainlib.api.core.BrainActivityGroup;
@@ -37,13 +37,13 @@ import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyLivingEntitySensor;
 import java.util.List;
 
 public class BarrowsBrother1Entity extends BarrowsBrotherEntity implements SmartBrainOwner<BarrowsBrother1Entity> {
-	public final BarrowsBrother1Dispatcher dispatcher;
+	public final BarrowsBrotherDispatcher<BarrowsBrother1Entity> dispatcher;
 	public final MoveAnalysis moveAnalysis;
 	private final ServerBossBar bossBar;
 
 	public BarrowsBrother1Entity(EntityType<? extends BarrowsBrotherEntity> entityType, World world) {
 		super(entityType, world);
-		this.dispatcher = new BarrowsBrother1Dispatcher(this);
+		this.dispatcher = new BarrowsBrotherDispatcher<>(this);
 		this.moveAnalysis = new MoveAnalysis(this);
 		this.bossBar = (ServerBossBar) (new ServerBossBar(this.getDisplayName(), BossBar.Color.PURPLE, BossBar.Style.PROGRESS));
 	}
@@ -80,6 +80,25 @@ public class BarrowsBrother1Entity extends BarrowsBrotherEntity implements Smart
 		super.readCustomDataFromNbt(nbt);
 
 	}
+
+//	public ItemStack getHardCodedEquipmentForSlot(EquipmentSlot equipmentSlot) {
+//		switch (equipmentSlot) {
+//			case HEAD:
+//				return Items.DIAMOND_HELMET.getDefaultStack();
+//			case CHEST:
+//				return Items.DIAMOND_CHESTPLATE.getDefaultStack();
+//			case LEGS:
+//				return Items.DIAMOND_LEGGINGS.getDefaultStack();
+//			case FEET:
+//				return Items.DIAMOND_BOOTS.getDefaultStack();
+//			case MAINHAND:
+//				return Items.DIAMOND_SWORD.getDefaultStack();
+//			case OFFHAND:
+//				return Items.SHIELD.getDefaultStack();
+//			default:
+//				return ItemStack.EMPTY;
+//		}
+//	}
 
 //	@Override
 //	protected SoundEvent getAmbientSound() {
@@ -168,7 +187,7 @@ public class BarrowsBrother1Entity extends BarrowsBrotherEntity implements Smart
 		return BrainActivityGroup.fightTasks(
 				new InvalidateAttackTarget<>(), // Cancel fighting if the target is no longer valid
 				new SetWalkTargetToAttackTarget<>(),      // Set the walk target to the attack target
-				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> this.dispatcher.genericAttack()) // Melee attack the target if close enough
+				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> this.dispatcher.meleeAttackRegular()) // Melee attack the target if close enough
 		);
 	}
 }

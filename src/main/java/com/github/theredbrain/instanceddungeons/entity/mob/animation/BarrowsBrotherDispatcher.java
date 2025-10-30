@@ -1,10 +1,11 @@
 package com.github.theredbrain.instanceddungeons.entity.mob.animation;
 
-import com.github.theredbrain.instanceddungeons.entity.mob.BarrowsBrother5Entity;
+import com.github.theredbrain.instanceddungeons.entity.mob.BarrowsBrotherEntity;
 import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
 
-public class BarrowsBrother5Dispatcher {
+public class BarrowsBrotherDispatcher<T extends BarrowsBrotherEntity> {
+
 	private static final AzCommand IDLE_COMMAND = AzCommand.create(
 			"base_controller",
 			"idle",
@@ -29,35 +30,36 @@ public class BarrowsBrother5Dispatcher {
 			AzPlayBehaviors.HOLD_ON_LAST_FRAME
 	);
 
-	public static final AzCommand GENERIC_ATTACK_COMMAND = AzCommand.create(
+	public static final AzCommand MELEE_ATTACK_REGULAR_COMMAND = AzCommand.create(
 			"attack_controller",
-			"attack",
+			"melee_attack_regular",
 			AzPlayBehaviors.PLAY_ONCE
 	);
 
-	private final BarrowsBrother5Entity barrows_brother_5_entity;
+	private final T barrows_brother_entity;
 
-	public BarrowsBrother5Dispatcher(BarrowsBrother5Entity animatable) {
-		this.barrows_brother_5_entity = animatable;
+	public BarrowsBrotherDispatcher(T animatable) {
+		this.barrows_brother_entity = animatable;
 	}
 
 	public void idle() {
-		IDLE_COMMAND.sendForEntity(barrows_brother_5_entity);
+		IDLE_COMMAND.sendForEntity(barrows_brother_entity);
 	}
 
 	public void walk() {
-		WALK_COMMAND.sendForEntity(barrows_brother_5_entity);
+		WALK_COMMAND.sendForEntity(barrows_brother_entity);
 	}
 
 	public void run() {
-		RUN_COMMAND.sendForEntity(barrows_brother_5_entity);
+		RUN_COMMAND.sendForEntity(barrows_brother_entity);
 	}
 
 	public void death() {
-		DEATH_COMMAND.sendForEntity(barrows_brother_5_entity);
+		DEATH_COMMAND.sendForEntity(barrows_brother_entity);
 	}
 
-	public void genericAttack() {
-		GENERIC_ATTACK_COMMAND.sendForEntity(barrows_brother_5_entity);
+	// TODO animation seems to be backwards when compared to the BlockBench animation
+	public void meleeAttackRegular() {
+		MELEE_ATTACK_REGULAR_COMMAND.sendForEntity(barrows_brother_entity);
 	}
 }

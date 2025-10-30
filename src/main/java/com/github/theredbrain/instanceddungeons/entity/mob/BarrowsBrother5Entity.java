@@ -1,6 +1,6 @@
 package com.github.theredbrain.instanceddungeons.entity.mob;
 
-import com.github.theredbrain.instanceddungeons.entity.mob.animation.BarrowsBrother5Dispatcher;
+import com.github.theredbrain.instanceddungeons.entity.mob.animation.BarrowsBrotherDispatcher;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.entity.EntityType;
@@ -34,13 +34,13 @@ import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyLivingEntitySensor;
 import java.util.List;
 
 public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements SmartBrainOwner<BarrowsBrother5Entity> {
-	public final BarrowsBrother5Dispatcher dispatcher;
+	public final BarrowsBrotherDispatcher<BarrowsBrother5Entity> dispatcher;
 	public final MoveAnalysis moveAnalysis;
 	private final ServerBossBar bossBar;
 
 	public BarrowsBrother5Entity(EntityType<? extends BarrowsBrotherEntity> entityType, World world) {
 		super(entityType, world);
-		this.dispatcher = new BarrowsBrother5Dispatcher(this);
+		this.dispatcher = new BarrowsBrotherDispatcher<>(this);
 		this.moveAnalysis = new MoveAnalysis(this);
 		this.bossBar = (ServerBossBar) (new ServerBossBar(this.getDisplayName(), BossBar.Color.PURPLE, BossBar.Style.PROGRESS));
 	}
@@ -165,7 +165,7 @@ public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements Smart
 		return BrainActivityGroup.fightTasks(
 				new InvalidateAttackTarget<>(), // Cancel fighting if the target is no longer valid
 				new SetWalkTargetToAttackTarget<>(),      // Set the walk target to the attack target
-				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> this.dispatcher.genericAttack()) // Melee attack the target if close enough
+				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> this.dispatcher.meleeAttackRegular()) // Melee attack the target if close enough
 		);
 	}
 }
