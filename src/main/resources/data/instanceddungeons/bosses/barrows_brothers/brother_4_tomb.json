@@ -1,5 +1,5 @@
 {
-    "bossEntityTypeId": "minecraft:stray",
+  "bossEntityTypeId": "instanceddungeons:barrows_brother_4",
     "discardEntityAtEnd": false,
     "triggersBlockWhenNoPlayersAround": true,
     "phases": [
@@ -9,12 +9,6 @@
         "phaseTimerThreshold": -1,
         "newHealthRatio": 1.0,
         "entityAttributeModifiers": [
-          {
-            "attributeIdentifier": "minecraft:generic.max_health",
-            "id": "instanced_dungeons:boss_phase_1",
-            "amount": 20,
-            "operation": "ADD_VALUE"
-          }
         ],
         "triggeredBlockAtEnd": "boss_killed"
       }

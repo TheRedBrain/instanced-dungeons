@@ -1,5 +1,5 @@
 {
-    "bossEntityTypeId": "minecraft:drowned",
+  "bossEntityTypeId": "instanceddungeons:barrows_brother_2",
     "discardEntityAtEnd": false,
     "phases": [
       {
@@ -8,12 +8,6 @@
         "phaseTimerThreshold": -1,
         "newHealthRatio": 1.0,
         "entityAttributeModifiers": [
-          {
-            "attributeIdentifier": "minecraft:generic.max_health",
-            "id": "instanced_dungeons:boss_phase_1",
-            "amount": 20,
-            "operation": "ADD_VALUE"
-          }
         ],
         "triggeredBlockAtEnd": "boss_killed"
       }

@@ -32,13 +32,13 @@ public class InstancedDungeons implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Hello Fabric world!");
+		LOGGER.info("Creating new dungeon instances!");
 
 		EntityRegistry.init();
 
 		Optional<ModContainer> modContainer = FabricLoader.getInstance().getModContainer(MOD_ID);
 		if (modContainer.isPresent()) {
-			ResourceManagerHelper.registerBuiltinResourcePack(identifier("barrows_brothers_data"), modContainer.get(), Text.translatable("resourcepack.minecrawl.barrows_brothers_data.name"), ResourcePackActivationType.ALWAYS_ENABLED);
+			ResourceManagerHelper.registerBuiltinResourcePack(identifier("barrows_brothers_overworld_entrance"), modContainer.get(), Text.translatable("resourcepack.minecrawl.barrows_brothers_overworld_entrance.name"), ResourcePackActivationType.DEFAULT_ENABLED);
 //			ResourceManagerHelper.registerBuiltinResourcePack(identifier("minecrawl_resource_pack"), modContainer.get(), Text.translatable("resourcepack.minecrawl.minecrawl_resource_pack.name"), ResourcePackActivationType.DEFAULT_ENABLED);
 		}
 	}
