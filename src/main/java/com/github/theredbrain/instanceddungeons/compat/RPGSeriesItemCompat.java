@@ -9,7 +9,7 @@ import net.minecraft.util.Identifier;
 
 import java.util.Optional;
 
-public class ArmoryCompat {
+public class RPGSeriesItemCompat {
 
 	public static ItemStack getHardCodedEquipmentForSlot(int brother, EquipmentSlot equipmentSlot) {
 		if (brother == 1) {
@@ -23,7 +23,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:astral_robe_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("wizards:staff_netherite_arcane");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:
@@ -40,7 +40,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:avatar_robe_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("paladins:netherite_holy_staff");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:
@@ -57,9 +57,9 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:deathmantle_armor_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("rogues:netherite_dagger");
 				case OFFHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("rogues:netherite_dagger");
 				default:
 					return ItemStack.EMPTY;
 			}
@@ -74,7 +74,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:destroyer_armor_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("rogues:netherite_double_axe");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:
@@ -91,7 +91,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:glacier_robe_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("wizards:staff_netherite_frost");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:
@@ -108,9 +108,9 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:justicar_armor_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("paladins:netherite_mace");
 				case OFFHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("paladins:netherite_kite_shield");
 				default:
 					return ItemStack.EMPTY;
 			}
@@ -125,7 +125,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:scarlet_robe_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("wizards:staff_netherite_fire");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:
@@ -142,7 +142,7 @@ public class ArmoryCompat {
 				case FEET:
 					return getItemFromIdentifierString("armory_rpgs:strider_armor_feet");
 				case MAINHAND:
-					return ItemStack.EMPTY;
+					return getItemFromIdentifierString("archers:netherite_heavy_crossbow");
 				case OFFHAND:
 					return ItemStack.EMPTY;
 				default:

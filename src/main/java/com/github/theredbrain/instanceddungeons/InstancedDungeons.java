@@ -1,7 +1,9 @@
 package com.github.theredbrain.instanceddungeons;
 
-import com.github.theredbrain.instanceddungeons.compat.ArmoryCompat;
+import com.github.theredbrain.instanceddungeons.compat.RPGSeriesItemCompat;
+import com.github.theredbrain.instanceddungeons.config.ServerConfig;
 import com.github.theredbrain.instanceddungeons.registry.EntityRegistry;
+import me.fzzyhmstrs.fzzy_config.api.ConfigApiJava;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -20,12 +22,11 @@ import java.util.Optional;
 public class InstancedDungeons implements ModInitializer {
 	public static final String MOD_ID = "instanceddungeons";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
-	public static final boolean isArmoryLoaded = FabricLoader.getInstance().isModLoaded("armory_rpgs");
+	public static ServerConfig SERVER_CONFIG;
 
 	public static ItemStack getHardCodedEquipmentForSlot(int brother, EquipmentSlot equipmentSlot) {
-		if (isArmoryLoaded) {
-			return ArmoryCompat.getHardCodedEquipmentForSlot(brother, equipmentSlot);
+		if (SERVER_CONFIG.enable_rpg_series_boss_equipment.get()) {
+			return RPGSeriesItemCompat.getHardCodedEquipmentForSlot(brother, equipmentSlot);
 		}
 		return ItemStack.EMPTY;
 	}
@@ -33,6 +34,7 @@ public class InstancedDungeons implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Creating new dungeon instances!");
+		SERVER_CONFIG = ConfigApiJava.registerAndLoadConfig(ServerConfig::new);
 
 		EntityRegistry.init();
 
