@@ -33,7 +33,6 @@
 		"fabricloader": ">=${loader_version}",
 		"fabric-api": "*",
 		"fzzy_config": ">=${fzzy_config_version}",
-		"azurelib": ">=${azure_lib_version}",
 		"scriptblocks": ">=${script_blocks_version}"
 	}
 }

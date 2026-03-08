@@ -1,14 +1,16 @@
 package com.github.theredbrain.instanceddungeons.entity.mob;
 
-import com.github.theredbrain.instanceddungeons.entity.mob.animation.BarrowsBrotherDispatcher;
+import com.github.theredbrain.instanceddungeons.InstancedDungeons;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.ai.brain.Brain;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
 import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.World;
@@ -33,20 +35,16 @@ import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyLivingEntitySensor;
 
 import java.util.List;
 
-public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements SmartBrainOwner<BarrowsBrother5Entity> {
-	public final BarrowsBrotherDispatcher<BarrowsBrother5Entity> dispatcher;
-	public final MoveAnalysis moveAnalysis;
+public class BarrowsBrother5Entity extends AbstractBarrowsBrotherEntity implements SmartBrainOwner<BarrowsBrother5Entity> {
 	private final ServerBossBar bossBar;
 
-	public BarrowsBrother5Entity(EntityType<? extends BarrowsBrotherEntity> entityType, World world) {
+	public BarrowsBrother5Entity(EntityType<? extends AbstractBarrowsBrotherEntity> entityType, World world) {
 		super(entityType, world);
-		this.dispatcher = new BarrowsBrotherDispatcher<>(this);
-		this.moveAnalysis = new MoveAnalysis(this);
 		this.bossBar = (ServerBossBar) (new ServerBossBar(this.getDisplayName(), BossBar.Color.PURPLE, BossBar.Style.PROGRESS));
 	}
 
 	public static DefaultAttributeContainer.Builder createBarrowsBrother5Attributes() {
-		return BarrowsBrotherEntity.createBarrowsBrotherAttributes()
+		return AbstractBarrowsBrotherEntity.createBarrowsBrotherAttributes()
 //				.add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.63F)
 //				.add(EntityAttributes.GENERIC_MAX_HEALTH, 30.0)
 //				.add(EntityAttributes.GENERIC_FOLLOW_RANGE, 24.0)
@@ -99,25 +97,6 @@ public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements Smart
 
 		tickBrain(this);
 
-		moveAnalysis.update();
-
-		if (this.getWorld().isClient()) {
-			boolean isMovingOnGround = moveAnalysis.isMovingHorizontally() && this.isOnGround();
-			Runnable animationRunner;
-			if (!this.isAlive()) { // if dead, play death animation
-				animationRunner = dispatcher::death;
-			} else if (isMovingOnGround) {
-				if (this.isAttacking()) { // if moving and aggressive, play running
-					animationRunner = dispatcher::run;
-				} else { // if moving but not aggressive play walk
-					animationRunner = dispatcher::walk;
-				}
-			} else { // Play the default idle animation
-				animationRunner = dispatcher::idle;
-			}
-			animationRunner.run();
-		}
-
 		this.bossBar.setPercent(this.getHealth() / this.getMaxHealth());
 	}
 
@@ -152,7 +131,7 @@ public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements Smart
 	public BrainActivityGroup<BarrowsBrother5Entity> getIdleTasks() { // These are the tasks that run when the mob isn't doing anything else (usually)
 		return BrainActivityGroup.idleTasks(
 				new FirstApplicableBehaviour<BarrowsBrother5Entity>(      // Run only one of the below behaviours, trying each one in order. Include the generic type because JavaC is silly
-						new TargetOrRetaliate<>(),            // Set the attack target and walk target based on nearby entities
+						new TargetOrRetaliate<>().attackablePredicate(livingEntity -> livingEntity instanceof PlayerEntity),            // Set the attack target and walk target based on nearby entities
 						new SetPlayerLookTarget<>(),          // Set the look target for the nearest player
 						new SetRandomLookTarget<>()),         // Set a random look target
 				new OneRandomBehaviour<>(                 // Run a random task from the below options
@@ -165,7 +144,8 @@ public class BarrowsBrother5Entity extends BarrowsBrotherEntity implements Smart
 		return BrainActivityGroup.fightTasks(
 				new InvalidateAttackTarget<>(), // Cancel fighting if the target is no longer valid
 				new SetWalkTargetToAttackTarget<>(),      // Set the walk target to the attack target
-				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> this.dispatcher.meleeAttackRegular()) // Melee attack the target if close enough
+				new AnimatableMeleeAttack<>(0).whenStarting((entity) -> {
+				}) // Melee attack the target if close enough
 		);
 	}
 }

@@ -29,12 +29,6 @@ repositories {
 		}
 	}
 
-	// Azure Lib
-	maven {
-		name = "AzureDoom Mods"
-		url = "https://maven.azuredoom.com/mods"
-	}
-
 	// SmartBrainLib
 	exclusiveContent {
 		forRepository {
@@ -79,9 +73,6 @@ dependencies {
 
 	// Fzzy Config
 	modImplementation"me.fzzyhmstrs:fzzy_config:${project.fzzy_config_version}"
-
-	// Azure Lib
-	modImplementation "mod.azure.azurelib:azurelib-fabric-${project.minecraft_version}:${project.azure_lib_version}"
 
 	// SmartBrainLib
 	modImplementation "net.tslat.smartbrainlib:SmartBrainLib-fabric-${project.minecraft_version}:${project.smart_brain_lib_version}"
@@ -149,7 +140,6 @@ if(project.hasProperty('release_type')) {
 			relations {
 				requiredDependency 'fabric-api'
 				requiredDependency 'fzzy-config'
-				requiredDependency 'azurelib'
 				requiredDependency 'script-blocks'
 			}
 
@@ -179,7 +169,6 @@ if(project.hasProperty('release_type')) {
 			// The type can either be `project` or `version`
 			required.project 'fabric-api'
 			required.project 'fzzy-config'
-			required.project 'azurelib'
 			required.project 'script-blocks'
 		}
 	}

@@ -7,7 +7,6 @@ import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.HostileEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.LocalDifficulty;
@@ -17,9 +16,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
-public abstract class BarrowsBrotherEntity extends HostileEntity {
+public abstract class AbstractBarrowsBrotherEntity extends HostileEntity {
 
-	public BarrowsBrotherEntity(EntityType<? extends BarrowsBrotherEntity> entityType, World world) {
+	public AbstractBarrowsBrotherEntity(EntityType<? extends AbstractBarrowsBrotherEntity> entityType, World world) {
 		super(entityType, world);
 	}
 
