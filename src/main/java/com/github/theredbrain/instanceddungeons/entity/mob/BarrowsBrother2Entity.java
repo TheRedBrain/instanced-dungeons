@@ -76,24 +76,10 @@ public class BarrowsBrother2Entity extends AbstractBarrowsBrotherEntity implemen
 
 	}
 
-//	public ItemStack getHardCodedEquipmentForSlot(EquipmentSlot equipmentSlot) {
-//		switch (equipmentSlot) {
-//			case HEAD:
-//				return Items.DIAMOND_HELMET.getDefaultStack();
-//			case CHEST:
-//				return Items.DIAMOND_CHESTPLATE.getDefaultStack();
-//			case LEGS:
-//				return Items.DIAMOND_LEGGINGS.getDefaultStack();
-//			case FEET:
-//				return Items.DIAMOND_BOOTS.getDefaultStack();
-//			case MAINHAND:
-//				return Items.DIAMOND_SWORD.getDefaultStack();
-//			case OFFHAND:
-//				return Items.SHIELD.getDefaultStack();
-//			default:
-//				return ItemStack.EMPTY;
-//		}
-//	}
+	@Override
+	public ItemStack getHardCodedEquipmentForSlot(EquipmentSlot equipmentSlot) {
+		return InstancedDungeons.getHardCodedEquipmentForSlot(2, equipmentSlot);
+	}
 
 //	@Override
 //	protected SoundEvent getAmbientSound() {

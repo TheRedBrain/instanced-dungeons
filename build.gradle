@@ -84,6 +84,8 @@ dependencies {
 	// Fantasy
 	modImplementation "xyz.nucleoid:fantasy:${project.fantasy_version}"
 
+	// Armory
+	modImplementation "maven.modrinth:armory-rpg-series:${project.armory_version}"
 }
 
 processResources {

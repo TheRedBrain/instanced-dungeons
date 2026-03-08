@@ -77,22 +77,8 @@ public class BarrowsBrother1Entity extends AbstractBarrowsBrotherEntity implemen
 //	}
 
 	@Override
-	protected void initDataTracker(DataTracker.Builder builder) {
-		super.initDataTracker(builder);
-	}
-
-	@Override
-	public void writeCustomDataToNbt(NbtCompound nbt) {
-
-		super.writeCustomDataToNbt(nbt);
-
-	}
-
-	@Override
-	public void readCustomDataFromNbt(NbtCompound nbt) {
-
-		super.readCustomDataFromNbt(nbt);
-
+	public ItemStack getHardCodedEquipmentForSlot(EquipmentSlot equipmentSlot) {
+		return InstancedDungeons.getHardCodedEquipmentForSlot(1, equipmentSlot);
 	}
 
 //	@Override

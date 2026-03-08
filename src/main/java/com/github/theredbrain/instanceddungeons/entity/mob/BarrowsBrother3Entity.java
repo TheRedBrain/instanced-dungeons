@@ -76,6 +76,11 @@ public class BarrowsBrother3Entity extends AbstractBarrowsBrotherEntity implemen
 
 	}
 
+	@Override
+	public ItemStack getHardCodedEquipmentForSlot(EquipmentSlot equipmentSlot) {
+		return InstancedDungeons.getHardCodedEquipmentForSlot(3, equipmentSlot);
+	}
+
 //	@Override
 //	protected SoundEvent getAmbientSound() {
 //		return SoundEvents.ENTITY_BLAZE_AMBIENT;
