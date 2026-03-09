@@ -1,6 +1,19 @@
 {
   "replace": false,
   "pools": [
-    "minecrawl:dungeons/consumables/common/arcane_runes"
+    "instanceddungeons:barrows_brothers/common/arcane_runes",
+    "instanceddungeons:barrows_brothers/common/arrows",
+    "instanceddungeons:barrows_brothers/common/fire_runes",
+    "instanceddungeons:barrows_brothers/common/frost_runes",
+    "instanceddungeons:barrows_brothers/common/holy_runes",
+    "instanceddungeons:barrows_brothers/uncommon/arcane_runes",
+    "instanceddungeons:barrows_brothers/uncommon/arrows",
+    "instanceddungeons:barrows_brothers/uncommon/fire_runes",
+    "instanceddungeons:barrows_brothers/uncommon/frost_runes",
+    "instanceddungeons:barrows_brothers/uncommon/holy_runes",
+    "instanceddungeons:barrows_brothers/tier_1/legendary/deathmantle_armor_head",
+    "instanceddungeons:barrows_brothers/tier_1/legendary/deathmantle_armor_chest",
+    "instanceddungeons:barrows_brothers/tier_1/legendary/deathmantle_armor_legs",
+    "instanceddungeons:barrows_brothers/tier_1/legendary/deathmantle_armor_feet"
   ]
 }

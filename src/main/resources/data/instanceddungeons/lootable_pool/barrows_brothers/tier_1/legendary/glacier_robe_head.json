@@ -1,0 +1,10 @@
+{
+  "rarity": "legendary",
+  "entry": {
+    "type": "lootables:item",
+    "item": {
+      "id": "armory_rpgs:glacier_robe_head",
+      "count": 1
+    }
+  }
+}

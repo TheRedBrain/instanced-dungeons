@@ -1,0 +1,10 @@
+{
+  "rarity": "legendary",
+  "entry": {
+    "type": "lootables:item",
+    "item": {
+      "id": "armory_rpgs:astral_robe_feet",
+      "count": 1
+    }
+  }
+}

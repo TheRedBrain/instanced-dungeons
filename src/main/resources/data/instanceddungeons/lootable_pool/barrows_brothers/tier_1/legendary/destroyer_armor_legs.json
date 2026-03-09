@@ -1,0 +1,10 @@
+{
+  "rarity": "legendary",
+  "entry": {
+    "type": "lootables:item",
+    "item": {
+      "id": "armory_rpgs:destroyer_armor_legs",
+      "count": 1
+    }
+  }
+}
