@@ -26,5 +26,27 @@
     "showUnaffordableLocation": false
   },
   "side_entrances": {
+    "difficulty_tier_1": {
+      "name": "locations.instanceddungeons.barrows_brothers.difficulty_tier_1",
+      "showLocationOwner": true,
+      "isEntranceNameShownFirst": false,
+      "availability": {
+        "unlockAdvancement": "",
+        "lockAdvancement": "",
+        "unlockDataCheck": {
+          "dataIdentifier": "",
+          "dataValue": "",
+          "comparisonMode": 0
+        },
+        "lockDataCheck": {
+          "dataIdentifier": "",
+          "dataValue": "",
+          "comparisonMode": 0
+        },
+        "showLockedLocation": true,
+        "itemCosts": [],
+        "showUnaffordableLocation": true
+      }
+    }
   }
 }

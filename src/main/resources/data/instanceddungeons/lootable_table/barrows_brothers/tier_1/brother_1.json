@@ -1,0 +1,6 @@
+{
+  "replace": false,
+  "pools": [
+    "minecrawl:dungeons/consumables/common/arcane_runes"
+  ]
+}

@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "instanceddungeons:barrows_brothers/tunnels/center/loot_brother_5",
+        "location": "instanceddungeons:barrows_brothers/tunnels/center/loot/tier_1/brother_6",
         "processors": [],
         "projection": "rigid"
       },
