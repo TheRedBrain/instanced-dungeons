@@ -2,6 +2,6 @@
 
 First release!
 
-Adds a small overworld structure with a door. Interacting with the door allows players to enter an instanced dungeon.
+Adds the first iteration of an instanced dungeon, inspired by the 'Barrows Brothers' dungeon in RuneScape.
 
 #

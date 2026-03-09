@@ -1,5 +1,6 @@
 {
   "locations.instanceddungeons.barrows_brothers": "Barrows Brothers",
+  "locations.instanceddungeons.barrows_brothers.difficulty_tier_1": "Difficulty 1",
 
   "instanceddungeons.barrows_brothers.locked_tunnel_doors.message": "This door is locked!",
   "gui.interactive_loot_block.already_looted": "This has been looted already!",

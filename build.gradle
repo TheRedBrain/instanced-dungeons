@@ -78,8 +78,8 @@ dependencies {
 	modImplementation "net.tslat.smartbrainlib:SmartBrainLib-fabric-${project.minecraft_version}:${project.smart_brain_lib_version}"
 
 	// Script Blocks
-//	modImplementation "maven.modrinth:script-blocks:${project.script_blocks_version}"
-	modImplementation(files("libs/script-blocks-${project.script_blocks_version}.jar"))
+	modImplementation "maven.modrinth:script-blocks:${project.script_blocks_version}"
+//	modImplementation(files("libs/script-blocks-${project.script_blocks_version}.jar"))
 
 	// Lootable Blocks
 	modImplementation "maven.modrinth:lootable-blocks:${project.lootable_blocks_version}"
