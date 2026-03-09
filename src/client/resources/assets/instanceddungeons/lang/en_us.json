@@ -1,6 +1,9 @@
 {
   "locations.instanceddungeons.barrows_brothers": "Barrows Brothers",
 
+  "instanceddungeons.barrows_brothers.locked_tunnel_doors.message": "This door is locked!",
+  "gui.interactive_loot_block.already_looted": "This has been looted already!",
+
   "entity.instanceddungeons.barrows_brother_1": "Ahrim the Blighted",
   "entity.instanceddungeons.barrows_brother_2": "Dharok the Wretched",
   "entity.instanceddungeons.barrows_brother_3": "Guthan the Infested",
