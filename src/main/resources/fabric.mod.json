@@ -33,9 +33,12 @@
 		"fabricloader": ">=${loader_version}",
 		"fabric-api": "*",
 		"fzzy_config": ">=${fzzy_config_version}",
-		"scriptblocks": ">=${script_blocks_version}"
+		"smartbrainlib": ">=${smart_brain_lib_version}",
+		"scriptblocks": ">=${script_blocks_version}",
+		"lootableblocks": ">=${lootable_blocks_version}"
 	},
 	"suggests": {
+		"lootables": "*",
 		"archers": "*",
 		"armory": "*",
 		"paladins": "*",

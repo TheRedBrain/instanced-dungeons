@@ -175,8 +175,16 @@ if(project.hasProperty('release_type')) {
 			// The type can either be `project` or `version`
 			required.project 'fabric-api'
 			required.project 'fzzy-config'
+			required.project 'smartbrainlib'
 			required.project 'script-blocks'
 			required.project 'lootable-blocks'
+			optional.project 'lootables'
+			optional.project 'archers'
+			optional.project 'lootables'
+			optional.project 'armory-rpg-series'
+			optional.project 'paladins-and-priests'
+			optional.project 'rogues-and-warriors'
+			optional.project 'wizards'
 		}
 	}
 
